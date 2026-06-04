@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMIT Chess Club Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .poster {
+    width: 794px;
+    height: 1123px;
+    background: #0c0c0c;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* chess grid texture */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-conic-gradient(rgba(255,255,255,0.016) 0% 25%, transparent 0% 50%);
+    background-size: 44px 44px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .red-stripe { height: 4px; background: #C8102E; position: relative; z-index: 2; flex-shrink: 0; }
+
+  /* ====== TITLE BAND (compact, not a full third) ====== */
+  .title-band {
+    background: #C8102E;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 48px;
+    overflow: hidden;
+    z-index: 1;
+    flex-shrink: 0;
+    gap: 20px;
+  }
+
+  .title-qr-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  .title-band::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(0,0,0,0.10);
+    transform: rotate(25deg);
+    border-radius: 4px;
+  }
+  .title-band::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -30px;
+    width: 130px; height: 130px;
+    background: rgba(0,0,0,0.08);
+    transform: rotate(15deg);
+    border-radius: 4px;
+  }
+
+  .title-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 88px;
+    color: #ffffff;
+    letter-spacing: 4px;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+
+  .title-divider-v {
+    width: 1px;
+    height: 70px;
+    background: rgba(255,255,255,0.25);
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  .title-qr-box {
+    width: 110px; height: 110px;
+    background: #000;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  .title-qr-box img { width: 94px; height: 94px; display: block; }
+
+  .title-qr-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* ====== SOCIAL CTA STRIP ====== */
+  .social-cta {
+    background: #0f0f0f;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 10px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .cta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  .cta-item svg {
+    width: 14px; height: 14px;
+    stroke: #C8102E; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .cta-dot {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: #2a2a2a;
+    flex-shrink: 0;
+  }
+
+  .cta-highlight {
+    color: #bbb;
+    font-weight: 600;
+  }
+  .sections {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ====== MEETUPS SECTION ====== */
+  .meetups-section {
+    flex: 0 0 auto;
+    background: #111111;
+    border-top: 3px solid #C8102E;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 36px 14px;
+    z-index: 1;
+  }
+
+  .meetups-section::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle at top right, rgba(200,16,46,0.06), transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C8102E;
+    margin-bottom: 10px;
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+
+  /* Two session boxes side by side */
+  .session-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative; z-index: 2;
+    align-self: center;
+    width: 100%;
+  }
+
+  .session-box {
+    background: #161616;
+    border: 1px solid #222;
+    border-top: 3px solid #C8102E;
+    border-radius: 4px;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .session-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    color: #fff;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .session-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .s-icon {
+    width: 22px; height: 22px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .s-icon svg {
+    width: 13px; height: 13px;
+    stroke: #C8102E; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  .s-lbl { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #bbb; margin-bottom: 2px; }
+  .s-val { font-size: 17px; font-weight: 500; color: #ddd; line-height: 1.3; }
+  .s-note { font-size: 13px; color: #fff; margin-top: 1px; }
+
+  .badges {
+    display: flex; gap: 7px; flex-wrap: wrap;
+    margin-top: 12px;
+    position: relative; z-index: 2;
+  }
+  .badge {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 2px;
+  }
+  .badge.red   { background: #C8102E; color: #fff; }
+  .badge.ghost { background: transparent; border: 1px solid #2a2a2a; color: #fff; }
+
+  /* ====== TOURNAMENT SECTION ====== */
+  .tournament-section {
+    flex: 1;
+    background: #0e0e0e;
+    border-top: 1px solid #1a1a1a;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 36px 18px;
+    z-index: 1;
+  }
+
+  .tournament-section::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle at bottom left, rgba(200,16,46,0.05), transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .t-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    position: relative; z-index: 2;
+  }
+
+  .t-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: #fff;
+    letter-spacing: 1px;
+    line-height: 1;
+    text-align: center;
+  }
+  .t-name .kings { color: #e8c840; }
+
+  .t-sub {
+    font-size: 16px; color: #C8102E;
+    letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 4px;
+    text-align: center;
+  }
+
+  /* QR placeholder styles now only used in title band */
+
+  /* Main content: details list + prizes + dates */
+  .t-body {
+    display: flex;
+    gap: 16px;
+    flex: 0 0 auto;
+    position: relative; z-index: 2;
+  }
+
+  .t-details {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .detail-item {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-top: 3px solid #C8102E;
+    border-radius: 3px;
+    padding: 14px 12px;
+  }
+
+  .di-icon { flex-shrink: 0; }
+  .di-icon svg {
+    width: 13px; height: 13px;
+    stroke: #C8102E; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    display: block;
+  }
+  .di-lbl { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #bbb; margin-bottom: 2px; text-align: center; }
+  .di-val { font-size: 16px; font-weight: 600; color: #ddd; text-align: center; line-height: 1.3; }
+  .di-note { font-size: 12px; color: #fff; text-align: center; }
+
+  /* Prizes — compact horizontal strip */
+  .prizes-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+    position: relative; z-index: 2;
+  }
+
+  .prizes-label {
+    font-size: 16px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: #C8102E; margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .prizes-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .prize-chip {
+    flex: 1;
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 3px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .prize-chip.main-prize {
+    background: rgba(200,16,46,0.07);
+    border-color: rgba(200,16,46,0.2);
+  }
+  .p-emoji { font-size: 28px; line-height: 1; flex-shrink: 0; }
+  .p-info { display: flex; flex-direction: column; }
+  .p-cat  { display: none; }
+  .prize-chip:not(.main-prize) { align-items: flex-start; padding: 9px 10px; }
+  .prize-chip:not(.main-prize) .p-emoji { font-size: 22px; margin-top: 2px; }
+  .prize-chip:not(.main-prize) .p-cat { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #aaa; margin-bottom: 3px; }
+  .prize-chip:not(.main-prize) .p-val { font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .p-val  { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.2; }
+  .prize-chip.main-prize .p-val { font-size: 28px; color: #fff; }
+
+  /* Dates list at bottom */
+  .dates-section {
+    margin-top: 10px;
+    position: relative; z-index: 2;
+  }
+  .dates-label {
+    font-size: 16px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: #C8102E; margin-bottom: 8px;
+    text-align: center;
+  }
+  .dates-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+  }
+  .date-chip {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 3px;
+    padding: 7px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .date-chip.past {
+    border-color: #1a1a1a;
+    color: #fff;
+    background: #111;
+  }
+  .date-chip.today {
+    border-color: #C8102E;
+    color: #e88;
+    background: rgba(200,16,46,0.07);
+  }
+
+  /* ====== BOTTOM BAR ====== */
+  .bottom-bar {
+    background: #0a0a0a;
+    border-top: 1px solid #181818;
+    padding: 7px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+  .b-left  { font-size: 10px; color: #fff; letter-spacing: 0.5px; }
+  .b-left strong { color: #fff; font-weight: 500; }
+  .b-social { display: flex; gap: 16px; }
+  .b-soc-item { font-size: 10px; color: #fff; display: flex; align-items: center; gap: 4px; }
+  .b-soc-item svg { width: 11px; height: 11px; stroke: #3a3a3a; fill: none; stroke-width: 2; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="red-stripe"></div>
+
+  <!-- ========= TITLE BAND ========= -->
+  <div class="title-band">
+    <div class="title-text">RMIT CHESS CLUB</div>
+    <div class="title-divider-v"></div>
+    <div class="title-qr-block">
+      <div class="title-qr-box">
+        <img src="tr-ee-9Tva1Z-qrcode-white.png" alt="QR Code" />
+      </div>
+      <div class="title-qr-label">Scan for Linktree</div>
+    </div>
+  </div>
+
+  <div class="social-cta">
+    <div class="cta-item">
+      <!-- Discord icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/>
+      </svg>
+      Join our <span class="cta-highlight">Discord</span>
+    </div>
+    <div class="cta-dot"></div>
+    <div class="cta-item">
+      <!-- Instagram icon -->
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Follow on <span class="cta-highlight">Instagram</span>
+    </div>
+    <div class="cta-dot"></div>
+    <div class="cta-item">
+      <!-- Person/member icon -->
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Become a <span class="cta-highlight">Member for Free</span>
+    </div>
+  </div>
+
+  <div class="sections">
+
+    <!-- ========= MEETUPS ========= -->
+    <div class="meetups-section">
+      <div class="section-label">♟ Weekly Meetups</div>
+      <div class="section-heading">Weekly Chess Sessions</div>
+
+      <div class="session-boxes">
+
+        <!-- Tuesday box -->
+        <div class="session-box">
+          <div class="session-day">Tuesday</div>
+
+          <div class="session-row">
+            <div class="s-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="s-lbl">Time</div>
+              <div class="s-val">10:30 AM – 1:30 PM</div>
+            </div>
+          </div>
+
+          <div class="session-row">
+            <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="s-lbl">Location</div>
+              <div class="s-val">RUSU Room 57.04.37</div>
+            </div>
+          </div>
+
+          <div class="session-row">
+            <div class="s-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></div>
+            <div>
+              <div class="s-lbl">When</div>
+              <div class="s-val">Every Week of the Semester</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thursday box -->
+        <div class="session-box">
+          <div class="session-day">Thursday</div>
+
+          <div class="session-row">
+            <div class="s-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="s-lbl">Time</div>
+              <div class="s-val">10:30 AM – 1:30 PM</div>
+            </div>
+          </div>
+
+          <div class="session-row">
+            <div class="s-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="s-lbl">Location</div>
+              <div class="s-val">RUSU Room 57.04.37</div>
+            </div>
+          </div>
+
+          <div class="session-row">
+            <div class="s-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></div>
+            <div>
+              <div class="s-lbl">When</div>
+              <div class="s-val">Every Week of the Semester</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end session-boxes -->
+
+    </div>
+
+    <!-- ========= TOURNAMENT ========= -->
+    <div class="tournament-section">
+
+      <div class="t-header">
+        <div style="width:100%;text-align:center;">
+          <div class="section-label">♛ Monthly Tournament</div>
+          <div class="t-name">Battle of <span class="kings">Kings</span></div>
+          <div class="t-sub">Independent Chess Tournaments</div>
+        </div>
+      </div>
+
+      <!-- Details list -->
+      <div class="t-body">
+        <div class="t-details">
+          <div class="detail-item">
+            <div class="di-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="di-lbl">Location</div>
+              <div class="di-val">RUSU Room 10.03.59</div>
+              <div class="di-note">The Purple Rusu Room</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="di-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="di-lbl">Start Time</div>
+              <div class="di-val">12:00 PM</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="di-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+            <div>
+              <div class="di-lbl">Time Control &amp; Format</div>
+              <div class="di-val">10+2 · Rapid · 7 Round Swiss</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="di-icon"><svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div>
+            <div>
+              <div class="di-lbl">Entry</div>
+              <div class="di-val">Free for members</div>
+              <div class="di-val">$5 for Non-members</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prizes strip -->
+      <div class="prizes-strip">
+        <div class="prizes-label">Prizes</div>
+        <div class="prizes-row">
+          <div class="prize-chip main-prize">
+            <span class="p-emoji">🥇</span>
+            <div class="p-info">
+              <span class="p-val">$50</span>
+            </div>
+          </div>
+          <div class="prize-chip main-prize">
+            <span class="p-emoji">🥈</span>
+            <div class="p-info">
+              <span class="p-val">$30</span>
+            </div>
+          </div>
+          <div class="prize-chip main-prize">
+            <span class="p-emoji">🥉</span>
+            <div class="p-info">
+              <span class="p-val">$20</span>
+            </div>
+          </div>
+          <div class="prize-chip">
+            <span class="p-emoji">🏅</span>
+            <div class="p-info">
+              <span class="p-cat">3 Rating Groups</span>
+              <span class="p-val">Chess.com Gold Membership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dates chips -->
+      <div class="dates-section">
+        <div class="dates-label">Tournament Dates</div>
+        <div class="dates-chips">
+          <div class="date-chip">Sat 14 Mar</div>
+          <div class="date-chip">Sat 11 Apr</div>
+          <div class="date-chip">Sat 9 May</div>
+          <div class="date-chip">Sat 13 Jun</div>
+          <div class="date-chip">Sat 8 Aug</div>
+          <div class="date-chip">Sat 12 Sep</div>
+          <div class="date-chip">Sat 10 Oct</div>
+          <div class="date-chip">Sat 14 Nov</div>
+        </div>
+      </div>
+
+    </div><!-- end tournament-section -->
+
+  </div><!-- end sections -->
+
+  <!-- ========= BOTTOM BAR ========= -->
+  <div class="bottom-bar">
+    <div class="b-left"><strong>RMIT Chess Club 2026</strong> · linktr.ee/rmitchess</div>
+    <div class="b-social">
+      <div class="b-soc-item">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @rmitchessclub
+      </div>
+    </div>
+  </div>
+
+  <div class="red-stripe"></div>
+
+</div>
+</body>
+</html>
